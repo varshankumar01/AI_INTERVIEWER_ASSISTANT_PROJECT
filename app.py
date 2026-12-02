@@ -1,5 +1,24 @@
 import streamlit as st
 from groq import Groq
+
 st.set_page_config(page_title = "AI_Interview_assist💪")
 st.title("AI INTERVIEW ASSISTANT")
 st.caption("created by Varshan kumar")
+
+role=st.selectbox("Job role",["Python developer","Java developer","Data analyst","Full stack developer","Data analyst","AI Developer"])
+
+key=st.secrets("GROQ_API_KEY")
+client=groq(api_key=key)
+
+prompt = "Generate 5 interview questions for the role of "+ role
+
+if st.button("Generate response"):
+  response=client.chat.completions.create (
+  model = "openai/gpt-oss-120b"
+  messages = [ { "role": "system" , "content": "you are a 10 years experienced technical interviewer"},
+                {"role": "user", "content" : prompt}]
+  temperature = 0.7 )
+  output = response.choices[0].messages.content
+  st.write(output)
+  
+    

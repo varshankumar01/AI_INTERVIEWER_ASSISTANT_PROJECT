@@ -14,7 +14,7 @@ role = st.selectbox(
      "AI Developer"]
 )
 
-key = st.secrets["GROQ_API_KEY"].strip()
+key = st.secrets["GROQ_API_KEY"]
 st.write("API key loaded:", bool(key))
 st.write("API key length:", len(key))
 client = Groq(api_key=key)

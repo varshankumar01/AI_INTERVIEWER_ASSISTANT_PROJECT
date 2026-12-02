@@ -4,7 +4,7 @@ from groq import Groq
 
 st.set_page_config(page_title="AI Interview Assistant 💪")
 
-st.title("AI INTERVIEW ASSISTANT")
+st.title("VARZHH AI INTERVIEW ASSISTANT")
 st.caption("Created by Varshan Kumar")
 
 role = st.selectbox(

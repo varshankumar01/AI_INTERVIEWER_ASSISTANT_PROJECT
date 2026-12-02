@@ -14,13 +14,9 @@ role = st.selectbox(
      "AI Developer"]
 )
 
-key = st.secrets["GROQ_API_KEY"]
-import hashlib
-
-st.write(
-    "Key fingerprint:",
-    hashlib.sha256(key.encode()).hexdigest()[:10]
-)
+key = st.secrets["GROQ_API_KEY"].strip()
+st.write("API key loaded:", bool(key))
+st.write("API key length:", len(key))
 client = Groq(api_key=key)
 
 prompt = "Generate 5 interview questions for the role of " + role

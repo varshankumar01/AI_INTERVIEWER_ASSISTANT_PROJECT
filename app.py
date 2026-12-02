@@ -15,7 +15,7 @@ role = st.selectbox(
 )
 
 key = st.secrets["GROQ_API_KEY"]
-client = Groq(api_key=key)
+client = Groq(API_KEY=key)
 
 prompt = "Generate 5 interview questions for the role of " + role
 

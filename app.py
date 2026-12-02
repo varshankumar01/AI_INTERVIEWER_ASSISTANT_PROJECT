@@ -30,7 +30,7 @@ if st.button("Generate response"):
             },
             {
                 "role": "user",
-                "content": prompt
+                "content": "ask me 5 interview questions"
             }
         ],
         temperature=0.7

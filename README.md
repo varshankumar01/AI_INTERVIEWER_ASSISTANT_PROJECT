@@ -1,4 +1,4 @@
-#  varzh AI Interview Assistant 💪
+#  varzhh AI Interview Assistant 💪
 
 An AI-powered Interview Assistant developed using **Python, Streamlit, Groq API, and GPT models**. This application generates technical interview questions based on the selected job role using AI.
 

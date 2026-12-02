@@ -30,13 +30,13 @@ if st.button("Generate response"):
             },
             {
                 "role": "user",
-                "content": "ask me 5 interview questions"
+                "content": prompt
             }
         ],
         temperature=0.7
     )
 
-    output = response.choices[0].messages.content
+    output = response.choices[0].message.content
 
     st.write(output)
 

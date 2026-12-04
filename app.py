@@ -4,7 +4,7 @@ from groq import Groq
 
 # Page Configuration
 st.set_page_config(
-    page_title="AI Interview Assistant",
+    page_title="Varzhh AI Interview Assistant",
     page_icon="💼",
     layout="wide"
 )
@@ -41,7 +41,7 @@ with st.sidebar.expander("👤 My Profile", expanded=True):
 # Tab 2 - Project Description
 with st.sidebar.expander("📂 Project Description"):
 
-    st.write("### AI Interview Assistant")
+    st.write("### Varzhh AI Interview Assistant")
 
     st.write(
         "An intelligent web application that generates "
@@ -117,7 +117,7 @@ if st.button("Generate Interview Questions"):
     1. Generate questions based on the selected job role.
     2. Beginner: Basic conceptual questions.
     3. Intermediate: Practical and technical questions.
-    4. Advanced: Complex and scenario-based questions.
+    4. Advanced: Complex and scenario-based questions and diagramatic real world.
     5. Questions should match the selected difficulty.
     6. Display the questions in a numbered list.
     7. Do not generate answers.
@@ -151,7 +151,7 @@ if st.button("Generate Interview Questions"):
 
         st.success("Interview Questions Generated Successfully!")
 
-        st.subheader("Your Interview Questions")
+        st.subheader(difficulty," Your Interview Questions")
 
         st.write(output)
 

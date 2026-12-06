@@ -132,6 +132,9 @@ h1 {
     border-radius: 14px !important;
 }
 
+[data-testid="stSidebar"] h1 {
+    font-size: 1.65rem !important;
+}
 /* =================================
    MAIN TEXT
 ================================= */
@@ -281,6 +284,80 @@ hr {
     .block-container {
         padding-top: 1.5rem !important;
     }
+}
+
+
+/* =====================================
+   PREMIUM SQUARE GRID BACKGROUND
+===================================== */
+
+/* DARK MODE */
+
+html[data-theme="dark"] .stApp {
+
+    background-color: #171714 !important;
+
+    background-image:
+
+        linear-gradient(
+            rgba(210, 190, 140, 0.12) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(210, 190, 140, 0.12) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            to bottom,
+            #292821 0%,
+            #171714 65%,
+            #080808 100%
+        ) !important;
+
+    background-size:
+        48px 48px,
+        48px 48px,
+        100% 100% !important;
+
+    background-attachment: fixed !important;
+}
+
+
+/* LIGHT MODE */
+
+html[data-theme="light"] .stApp {
+
+    background-color: #F5EADF !important;
+
+    background-image:
+
+        linear-gradient(
+            rgba(100, 70, 45, 0.10) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(100, 70, 45, 0.10) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            to bottom,
+            #F5EADF 0%,
+            #F0E5D9 70%,
+            #E5D6C7 100%
+        ) !important;
+
+    background-size:
+        48px 48px,
+        48px 48px,
+        100% 100% !important;
+
+    background-attachment: fixed !important;
 }
 
 </style>

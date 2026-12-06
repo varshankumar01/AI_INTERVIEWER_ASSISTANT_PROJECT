@@ -291,73 +291,69 @@ hr {
    PREMIUM SQUARE GRID BACKGROUND
 ===================================== */
 
-/* DARK MODE */
 
-html[data-theme="dark"] .stApp {
+/* =====================================
+   PREMIUM SQUARE GRID BACKGROUND
+===================================== */
+
+/* COMMON GRID */
+.stApp,
+[data-testid="stAppViewContainer"] {
+    background-size:
+        48px 48px,
+        48px 48px,
+        100% 100% !important;
+
+    background-repeat: repeat, repeat, no-repeat !important;
+    background-attachment: fixed !important;
+}
+
+/* DARK MODE */
+html[data-theme="dark"] .stApp,
+html[data-theme="dark"] [data-testid="stAppViewContainer"] {
 
     background-color: #171714 !important;
 
     background-image:
-
         linear-gradient(
-            rgba(210, 190, 140, 0.12) 1px,
+            rgba(210,190,140,0.15) 1px,
             transparent 1px
         ),
-
         linear-gradient(
             90deg,
-            rgba(210, 190, 140, 0.12) 1px,
+            rgba(210,190,140,0.15) 1px,
             transparent 1px
         ),
-
         linear-gradient(
             to bottom,
-            #292821 0%,
-            #171714 65%,
-            #080808 100%
+            #292821,
+            #171714 70%,
+            #080808
         ) !important;
-
-    background-size:
-        48px 48px,
-        48px 48px,
-        100% 100% !important;
-
-    background-attachment: fixed !important;
 }
 
-
 /* LIGHT MODE */
-
-html[data-theme="light"] .stApp {
+html[data-theme="light"] .stApp,
+html[data-theme="light"] [data-testid="stAppViewContainer"] {
 
     background-color: #F5EADF !important;
 
     background-image:
-
         linear-gradient(
-            rgba(100, 70, 45, 0.10) 1px,
+            rgba(100,70,45,0.13) 1px,
             transparent 1px
         ),
-
         linear-gradient(
             90deg,
-            rgba(100, 70, 45, 0.10) 1px,
+            rgba(100,70,45,0.13) 1px,
             transparent 1px
         ),
-
         linear-gradient(
             to bottom,
-            #F5EADF 0%,
+            #F5EADF,
             #F0E5D9 70%,
-            #E5D6C7 100%
+            #E5D6C7
         ) !important;
-
-    background-size:
-        48px 48px,
-        48px 48px,
-        100% 100% !important;
-
-    background-attachment: fixed !important;
 }
 
 </style>

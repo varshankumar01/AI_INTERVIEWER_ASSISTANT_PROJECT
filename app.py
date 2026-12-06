@@ -35,34 +35,6 @@ st.markdown("""
 }
 
 /* =================================
-   LIGHT MODE
-================================= */
-
-html[data-theme="light"] .stApp {
-    background-color: #211719 !important;
-   background-image:
-    repeating-conic-gradient(
-        #E8DCCE 0% 25%,
-        #F5EADF 0% 50%
-    ) !important;
-background-size: 90px 90px !important;
-}
-
-/* =================================
-   DARK MODE
-================================= */
-
-html[data-theme="dark"] .stApp {
-    background-color: #F5EADF !important;
-    background-image:
-        repeating-conic-gradient(
-            rgba(214, 168, 75, 0.055) 0% 25%,
-            transparent 0% 50%
-        ) !important;
-    background-size: 180px 180px !important;
-}
-
-/* =================================
    MAIN CONTENT
 ================================= */
 
@@ -155,7 +127,6 @@ html[data-theme="dark"] .stApp li {
 ================================= */
 
 .stSelectbox label,
-.stRadio label,
 .stTextInput label,
 .stTextArea label {
     color: #D6A84B !important;
@@ -164,6 +135,13 @@ html[data-theme="dark"] .stApp li {
     text-shadow: 0.5px 0.5px 1px rgba(0,0,0,0.4);
 }
 
+.stRadio label {
+        color: #171717;
+        -webkit-text-stroke: 0.35px #000000 !important;
+        font-weight: 800 !important;
+        text-shadow: 0.5px 0.5px 1px rgba(0,0,0,0.4);
+}      
+        
 /* =================================
    DROPDOWN
 ================================= */
@@ -205,7 +183,7 @@ html[data-theme="dark"] .stApp li {
 
 /* Model option text */
 [data-testid="stRadio"] label p {
-    color: #D6A84B !important;
+    color: #171717 !important;
     -webkit-text-stroke: 0.4px #000000 !important;
     font-weight: 800 !important;
     text-shadow: 0.5px 0.5px 1px rgba(0,0,0,0.5);
@@ -216,26 +194,68 @@ html[data-theme="dark"] .stApp li {
     accent-color: #D6A84B !important;
 }
 
+
 /* =================================
-   BUTTONS
+   PREMIUM CREATIVE BUTTONS
 ================================= */
 
 .stButton > button {
-    background-color: #3B1722 !important;
-    color: #D6A84B !important;
-    border: 1px solid #D6A84B !important;
-    border-radius: 12px !important;
-    padding: 12px 26px !important;
+    background: linear-gradient(
+        135deg,
+        #3B1722 0%,
+        #572536 50%,
+        #3B1722 100%
+    ) !important;
+
+    color: #F5EADF !important;
+
+    border: 1.5px solid #D6A84B !important;
+    border-radius: 14px !important;
+
+    padding: 13px 26px !important;
+
     font-weight: 800 !important;
+    letter-spacing: 0.5px !important;
+
+    box-shadow:
+        0 4px 12px rgba(59,23,34,0.25),
+        inset 0 1px 2px rgba(255,255,255,0.12);
+
     transition: all 0.3s ease !important;
 }
 
+/* HOVER EFFECT */
+
 .stButton > button:hover {
-    background-color: #D6A84B !important;
+    background: linear-gradient(
+        135deg,
+        #D6A84B,
+        #F5D58A,
+        #D6A84B
+    ) !important;
+
     color: #3B1722 !important;
-    border: 1px solid #000000 !important;
-    transform: translateY(-3px);
-    box-shadow: 0 6px 18px rgba(75,42,30,0.25);
+
+    border: 1.5px solid #3B1722 !important;
+
+    transform: translateY(-4px) scale(1.02);
+
+    box-shadow:
+        0 8px 22px rgba(214,168,75,0.35),
+        0 0 12px rgba(214,168,75,0.25);
+}
+
+/* CLICK EFFECT */
+
+.stButton > button:active {
+    transform: scale(0.97);
+}
+
+/* FOCUS EFFECT */
+
+.stButton > button:focus {
+    outline: 2px solid #D6A84B !important;
+    outline-offset: 3px !important;
 }
 
 /* =================================

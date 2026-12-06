@@ -737,7 +737,7 @@ with st.sidebar.expander("👤 My Profile", expanded=True):
 
 # PROJECT DESCRIPTION
 
-with st.sidebar.expander( "profile.png","Project Description"):
+with st.sidebar.expander( profile.png,"Project Description"):
     st.write("### Varzhh AI Interview Assistant")
 
     st.write(

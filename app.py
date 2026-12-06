@@ -107,6 +107,116 @@ p, label {
 """, unsafe_allow_html=True)
 
 
+# --------------------------------
+# READABILITY & OUTPUT COLOR FIX
+# --------------------------------
+
+st.markdown("""
+<style>
+
+/* Main text readability */
+.stApp,
+.stApp p,
+.stApp label,
+.stApp li,
+.stApp span {
+    color: #49372A;
+}
+
+/* Main headings */
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4 {
+    color: #321D1B !important;
+}
+
+/* Dropdown background and text */
+[data-baseweb="select"] > div {
+    background-color: #FFF9F2 !important;
+    border: 1px solid #BFA68B !important;
+}
+
+[data-baseweb="select"] * {
+    color: #321D1B !important;
+}
+
+[data-baseweb="popover"],
+[data-baseweb="menu"] {
+    background-color: #FFF9F2 !important;
+}
+
+[role="option"] {
+    color: #321D1B !important;
+}
+
+/* AI Model selection */
+[data-testid="stRadio"] {
+    background-color: #FFF9F2 !important;
+    border: 1px solid #D6C2AA;
+    border-radius: 14px;
+    padding: 16px;
+}
+
+[data-testid="stRadio"] label,
+[data-testid="stRadio"] p {
+    color: #49372A !important;
+}
+
+/* Success message */
+[data-testid="stAlert"] {
+    background-color: #F4E9D8 !important;
+    border: 1px solid #C9A46A !important;
+    border-left: 5px solid #B76E45 !important;
+    border-radius: 12px;
+}
+
+[data-testid="stAlert"] * {
+    color: #321D1B !important;
+}
+
+/* Generated interview questions */
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li,
+[data-testid="stMarkdownContainer"] strong {
+    color: #49372A !important;
+}
+
+[data-testid="stMarkdownContainer"] h1,
+[data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3 {
+    color: #321D1B !important;
+}
+
+/* Output code blocks */
+.stCode,
+.stCode pre {
+    background-color: #EFE3D5 !important;
+    color: #321D1B !important;
+}
+
+/* Buttons */
+.stButton > button {
+    background-color: #C9A46A !important;
+    color: #321D1B !important;
+    border: 1px solid #A98552 !important;
+}
+
+.stButton > button:hover {
+    background-color: #B76E45 !important;
+    color: #FFFFFF !important;
+}
+
+/* Sidebar text */
+[data-testid="stSidebar"] * {
+    color: #F5EEE6;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
+
 # Main Heading
 st.title("VARZHH AI INTERVIEW ASSISTANT")
 st.caption("Created by Varshan Kumar")

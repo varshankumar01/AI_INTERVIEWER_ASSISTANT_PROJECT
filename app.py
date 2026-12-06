@@ -2,174 +2,311 @@
 import streamlit as st
 from groq import Groq
 
-# Page Configuration
+# ==========================================
+# PAGE CONFIGURATION
+# ==========================================
+
 st.set_page_config(
     page_title="Varzhh AI Interview Assistant",
-    page_icon="💼",
+    page_icon="🤖",
     layout="wide"
 )
 
-
-# --------------------------------
-# PREMIUM UI - CUSTOM CSS
-# --------------------------------
+# ==========================================
+# PREMIUM UI - BURGUNDY GOLD THEME
+# ==========================================
 
 st.markdown("""
 <style>
 
-/* Main Background */
-.stApp {
-    background-color: #F5EEE6;
+/* =================================
+   COLOUR VARIABLES
+================================= */
+
+:root {
+    --gold: #D6A84B;
+    --burgundy: #3B1722;
+    --cream: #F5EADF;
+    --light-card: #FFF8F0;
+    --dark-card: #291D20;
+    --border: #D6A84B;
+    --black: #000000;
+}
+
+/* =================================
+   LIGHT MODE
+================================= */
+
+html[data-theme="light"] .stApp {
+    background-color: #F5EADF !important;
     background-image:
         repeating-conic-gradient(
             rgba(85, 55, 43, 0.055) 0% 25%,
             transparent 0% 50%
-        );
-    background-size: 180px 180px;
-    color: #49372A;
+        ) !important;
+    background-size: 180px 180px !important;
 }
 
-/* Main Content */
+/* =================================
+   DARK MODE
+================================= */
+
+html[data-theme="dark"] .stApp {
+    background-color: #211719 !important;
+    background-image:
+        repeating-conic-gradient(
+            rgba(214, 168, 75, 0.055) 0% 25%,
+            transparent 0% 50%
+        ) !important;
+    background-size: 180px 180px !important;
+}
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
 .block-container {
-    padding-top: 2.5rem;
-    padding-bottom: 3rem;
-    max-width: 1400px;
+    padding-top: 2.5rem !important;
+    padding-bottom: 3rem !important;
+    max-width: 1400px !important;
 }
 
-/* Sidebar */
-[data-testid="stSidebar"] {
-    background-color: #321D1B;
-    border-right: 1px solid #BFA68B;
-}
+/* =================================
+   GOLD TEXT WITH BLACK OUTLINE
+================================= */
 
-[data-testid="stSidebar"] * {
-    color: #F5EEE6;
-}
-
-/* Main Headings */
-h1, h2, h3 {
-    color: #3B2924 !important;
-    font-family: Georgia, serif;
-    font-weight: 700;
-}
-
-/* Paragraph Text */
-p, label {
-    color: #49372A;
-}
-
-/* Buttons */
-.stButton > button {
-    background: #C9A46A;
-    color: #321D1B;
-    border: none;
-    border-radius: 12px;
-    padding: 12px 26px;
-    font-weight: 700;
-    transition: all 0.3s ease;
-}
-
-/* Button Hover */
-.stButton > button:hover {
-    background: #B76E45;
-    color: #FFFFFF;
-    transform: translateY(-3px);
-    box-shadow: 0 6px 18px rgba(75, 42, 30, 0.20);
-}
-
-/* Dropdown */
-[data-baseweb="select"] > div {
-    background-color: #FFF9F2;
-    border: 1px solid #C9B49D;
-    border-radius: 10px;
-}
-
-/* Radio Buttons */
-[data-testid="stRadio"] {
-    background-color: #F8F1E8;
-    border-radius: 12px;
-    padding: 12px;
-}
-
-/* Expandable Sidebar Sections */
-[data-testid="stSidebar"] [data-testid="stExpander"] {
-    background-color: #452C29;
-    border: 1px solid #8C705C;
-    border-radius: 12px;
-}
-
-/* Success Message */
-[data-testid="stAlert"] {
-    border-radius: 12px;
-}
-
-</style>
-""", unsafe_allow_html=True)
-
-
-st.markdown("""
-<style>
-
-/* MAIN TITLE */
-h1 {
-    color: #D4AF37 !important;
+h1, h2, h3, h4 {
+    color: #D6A84B !important;
+    -webkit-text-stroke: 0.5px #000000 !important;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.5) !important;
+    font-family: Georgia, serif !important;
     font-weight: 900 !important;
 }
 
-/* ALL HEADINGS */
-h2, h3, h4 {
-    color: #D4AF37 !important;
-    font-weight: 800 !important;
+/* MAIN TITLE */
+h1 {
+    font-size: 2.8rem !important;
 }
 
-/* SIDEBAR PORTFOLIO TITLE */
+/* =================================
+   CAPTION
+================================= */
+
+.stCaption {
+    color: #9B7950 !important;
+}
+
+/* =================================
+   SIDEBAR
+================================= */
+
+[data-testid="stSidebar"] {
+    background-color: #3B1722 !important;
+    border-right: 1px solid #D6A84B !important;
+}
+
 [data-testid="stSidebar"] h1,
 [data-testid="stSidebar"] h2,
-[data-testid="stSidebar"] h3 {
-    color: #D4AF37 !important;
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] h4 {
+    color: #D6A84B !important;
+    -webkit-text-stroke: 0.4px #000000 !important;
 }
 
-/* SIDEBAR TEXT */
 [data-testid="stSidebar"] p,
-[data-testid="stSidebar"] label {
-    color: #F5E6C8 !important;
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] .stMarkdown {
+    color: #F5EADF !important;
 }
 
-/* GENERATED QUESTIONS */
-[data-testid="stMarkdownContainer"] p,
-[data-testid="stMarkdownContainer"] li {
-    color: #F5E6C8 !important;
+/* Sidebar bold text */
+[data-testid="stSidebar"] strong {
+    color: #D6A84B !important;
+    -webkit-text-stroke: 0.3px #000000;
 }
 
-/* QUESTION SUBHEADINGS */
-[data-testid="stMarkdownContainer"] strong {
-    color: #D4AF37 !important;
+/* Sidebar Expanders */
+[data-testid="stSidebar"] [data-testid="stExpander"] {
+    background-color: #45252A !important;
+    border: 1px solid #98734B !important;
+    border-radius: 14px !important;
 }
 
-/* LABELS */
+/* =================================
+   MAIN TEXT
+================================= */
+
+html[data-theme="light"] .stApp p,
+html[data-theme="light"] .stApp li {
+    color: #3B1722;
+}
+
+html[data-theme="dark"] .stApp p,
+html[data-theme="dark"] .stApp li {
+    color: #F5EADF;
+}
+
+/* =================================
+   GOLD LABELS WITH BLACK OUTLINE
+================================= */
+
 .stSelectbox label,
-.stRadio label {
-    color: #D4AF37 !important;
-    font-weight: 700 !important;
+.stRadio label,
+.stTextInput label,
+.stTextArea label {
+    color: #D6A84B !important;
+    -webkit-text-stroke: 0.35px #000000 !important;
+    font-weight: 800 !important;
+    text-shadow: 0.5px 0.5px 1px rgba(0,0,0,0.4);
+}
+
+/* =================================
+   DROPDOWN
+================================= */
+
+.stSelectbox div[data-baseweb="select"] > div {
+    background-color: #FFF8F0 !important;
+    border: 1px solid #C9A46A !important;
+    border-radius: 10px !important;
+}
+
+.stSelectbox div[data-baseweb="select"] span {
+    color: #3B1722 !important;
+    font-weight: 600 !important;
+}
+
+/* Dropdown options */
+[data-baseweb="popover"] {
+    background-color: #FFF8F0 !important;
+}
+
+[data-baseweb="menu"] {
+    background-color: #FFF8F0 !important;
+}
+
+[data-baseweb="menu"] * {
+    color: #3B1722 !important;
+}
+
+/* =================================
+   AI MODEL SELECTION
+================================= */
+
+[data-testid="stRadio"] {
+    background-color: #FFF8F0 !important;
+    border: 1px solid #D6A84B !important;
+    border-radius: 15px !important;
+    padding: 15px !important;
+}
+
+/* Model option text */
+[data-testid="stRadio"] label p {
+    color: #D6A84B !important;
+    -webkit-text-stroke: 0.4px #000000 !important;
+    font-weight: 800 !important;
+    text-shadow: 0.5px 0.5px 1px rgba(0,0,0,0.5);
+}
+
+/* Radio accent */
+[data-testid="stRadio"] input {
+    accent-color: #D6A84B !important;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.stButton > button {
+    background-color: #3B1722 !important;
+    color: #D6A84B !important;
+    border: 1px solid #D6A84B !important;
+    border-radius: 12px !important;
+    padding: 12px 26px !important;
+    font-weight: 800 !important;
+    transition: all 0.3s ease !important;
+}
+
+.stButton > button:hover {
+    background-color: #D6A84B !important;
+    color: #3B1722 !important;
+    border: 1px solid #000000 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(75,42,30,0.25);
+}
+
+/* =================================
+   SUCCESS / ERROR MESSAGES
+================================= */
+
+[data-testid="stAlert"] {
+    border-radius: 12px !important;
+}
+
+/* =================================
+   GENERATED QUESTIONS
+================================= */
+
+[data-testid="stMarkdownContainer"] strong {
+    color: #D6A84B !important;
+    -webkit-text-stroke: 0.3px #000000;
+}
+
+/* =================================
+   DIVIDERS
+================================= */
+
+hr {
+    border-color: #D6A84B !important;
+}
+
+/* =================================
+   TEXT INPUT
+================================= */
+
+.stTextInput input,
+.stTextArea textarea {
+    border: 1px solid #D6A84B !important;
+    border-radius: 10px !important;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.8rem !important;
+    }
+
+    .block-container {
+        padding-top: 1.5rem !important;
+    }
 }
 
 </style>
 """, unsafe_allow_html=True)
 
 
+# ==========================================
+# MAIN HEADING
+# ==========================================
 
-# Main Heading
 st.title("VARZHH AI INTERVIEW ASSISTANT")
+
 st.caption("Created by Varshan Kumar")
 
-# --------------------------------
-# SIDEBAR - PORTFOLIO
-# --------------------------------
 
-st.sidebar.title("PORTFOLIO")
+# ==========================================
+# SIDEBAR - PORTFOLIO
+# ==========================================
+
+st.sidebar.title("MY PORTFOLIO")
+
 st.sidebar.caption("Personal Profile & Project Details")
 
-# Tab 1 - My Profile
+
+# MY PROFILE
+
 with st.sidebar.expander("👤 My Profile", expanded=True):
 
     st.write("### Varshan Kumar V G")
@@ -177,9 +314,11 @@ with st.sidebar.expander("👤 My Profile", expanded=True):
     st.write("**Year:** Pre-Final Year")
 
     st.write("**College:**")
+
     st.write("Sethu Institute of Technology")
 
     st.write("**Self Introduction:**")
+
     st.write(
         "I am an Artificial Intelligence and Data Science "
         "student passionate about Machine Learning, AI projects "
@@ -187,7 +326,9 @@ with st.sidebar.expander("👤 My Profile", expanded=True):
         "and building innovative solutions."
     )
 
-# Tab 2 - Project Description
+
+# PROJECT DESCRIPTION
+
 with st.sidebar.expander("📂 Project Description"):
 
     st.write("### Varzhh AI Interview Assistant")
@@ -199,17 +340,19 @@ with st.sidebar.expander("📂 Project Description"):
         "technical knowledge and interview preparation."
     )
 
-# --------------------------------
+
+# ==========================================
 # GROQ API CONFIGURATION
-# --------------------------------
+# ==========================================
 
 key = st.secrets["GROQ_API_KEY"]
 
 client = Groq(api_key=key)
 
-# --------------------------------
+
+# ==========================================
 # JOB ROLE SELECTION
-# --------------------------------
+# ==========================================
 
 role = st.selectbox(
     "Select Job Role",
@@ -222,9 +365,10 @@ role = st.selectbox(
     ]
 )
 
-# --------------------------------
+
+# ==========================================
 # DIFFICULTY SELECTION
-# --------------------------------
+# ==========================================
 
 difficulty = st.selectbox(
     "Select Difficulty Level",
@@ -235,9 +379,10 @@ difficulty = st.selectbox(
     ]
 )
 
-# --------------------------------
+
+# ==========================================
 # AI MODEL SELECTION
-# --------------------------------
+# ==========================================
 
 model_options = {
     "OpenAI GPT-OSS 120B": "openai/gpt-oss-120b",
@@ -250,9 +395,10 @@ selected_model = st.radio(
     list(model_options.keys())
 )
 
-# --------------------------------
+
+# ==========================================
 # GENERATE INTERVIEW QUESTIONS
-# --------------------------------
+# ==========================================
 
 if st.button("Generate Interview Questions"):
 
@@ -274,9 +420,12 @@ if st.button("Generate Interview Questions"):
 
     try:
 
-        with st.spinner("AI is thinking... Generating interview questions..."):
+        with st.spinner(
+            "AI is thinking... Generating interview questions..."
+        ):
 
             response = client.chat.completions.create(
+
                 model=model_options[selected_model],
 
                 messages=[
@@ -298,16 +447,14 @@ if st.button("Generate Interview Questions"):
 
             output = response.choices[0].message.content
 
-        st.success("Interview Questions Generated Successfully!")
+        st.success(
+            "Interview Questions Generated Successfully!"
+        )
 
-        st.subheader(difficulty," Your Interview Questions")
+        st.subheader(f"{difficulty} — Your Interview Questions")
 
         st.write(output)
 
     except Exception as e:
 
         st.error(f"Error generating questions: {e}")
-
-
-  
-    

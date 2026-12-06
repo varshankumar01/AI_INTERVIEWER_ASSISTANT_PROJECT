@@ -361,87 +361,202 @@ hr {
 [data-testid="stHeader"] {
     background: transparent !important;
 }
-
 /* ===================================
-   AI THINKING ANIMATION
+   AI THINKING LOADER (Neural Orb)
 =================================== */
 
-.ai-loading-card {
-    background: linear-gradient(135deg, #321D1B, #171411);
-    border: 1px solid #C9A46A;
-    border-radius: 22px;
-    padding: 35px 20px;
-    text-align: center;
+.ai-loader {
+    position: relative;
+    width: 100%;
+    height: 300px;
     margin: 20px 0;
-    box-shadow: 0 0 25px rgba(212,175,55,0.18);
+    border-radius: 22px;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #0B1F5C 0%, #071033 55%, #030617 100%);
+    border: 1px solid rgba(120,160,255,0.35);
+    box-shadow: 0 0 30px rgba(80,120,255,0.25);
 }
 
-.ai-orb {
-    width: 90px;
-    height: 90px;
-    margin: 15px auto 25px;
+/* ---------- ORB ---------- */
+.ai-loader .orb {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    width: 150px;
+    height: 150px;
+    transform: translate(-50%, -50%);
+}
+
+.ai-loader .orb-glow {
+    position: absolute;
+    inset: -45px;
     border-radius: 50%;
-    background: radial-gradient(
-        circle,
-        #FFF2B0 0%,
-        #D4AF37 35%,
-        #80521D 70%,
-        #321D1B 100%
-    );
-    box-shadow:
-        0 0 15px #D4AF37,
-        0 0 35px rgba(212,175,55,0.7),
-        0 0 65px rgba(212,175,55,0.3);
-    animation: aiPulse 1.8s ease-in-out infinite;
+    background: radial-gradient(circle, rgba(0,255,230,0.35) 0%, rgba(90,80,255,0.2) 45%, transparent 70%);
+    animation: orbPulse 2.4s ease-in-out infinite;
 }
 
-@keyframes aiPulse {
-    0%, 100% {
-        transform: scale(0.85);
-        box-shadow: 0 0 15px #D4AF37;
-    }
-    50% {
-        transform: scale(1.08);
-        box-shadow: 0 0 45px #D4AF37;
-    }
+.ai-loader .orb-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 38px;
+    height: 38px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFFFFF 0%, #7CF3FF 40%, #2E7BFF 100%);
+    box-shadow: 0 0 20px #7CF3FF, 0 0 45px #2E7BFF, 0 0 80px rgba(46,123,255,0.6);
+    animation: orbPulse 1.6s ease-in-out infinite;
 }
 
-.ai-loading-title {
-    color: #D4AF37 !important;
-    font-size: 25px;
+.ai-loader .ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0,255,230,0.8);
+    box-shadow: 0 0 10px rgba(0,255,230,0.5), inset 0 0 10px rgba(0,255,230,0.3);
+    animation: ringSpin 5s linear infinite;
+}
+
+.ai-loader .ring::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 0 10px #7CF3FF, 0 0 20px #00FFE6;
+}
+
+.ai-loader .r1 { --tilt: 0deg; }
+
+.ai-loader .r2 {
+    --tilt: 60deg;
+    border-color: rgba(160,110,255,0.85);
+    box-shadow: 0 0 10px rgba(160,110,255,0.6), inset 0 0 10px rgba(160,110,255,0.3);
+    animation-duration: 7s;
+}
+
+.ai-loader .r3 {
+    --tilt: 120deg;
+    animation-duration: 9s;
+}
+
+.ai-loader .r4 {
+    inset: -12px;
+    border: 1.5px dotted rgba(160,110,255,0.8);
+    box-shadow: none;
+    animation: flatSpin 14s linear infinite;
+}
+
+.ai-loader .r4::after { display: none; }
+
+@keyframes ringSpin {
+    from { transform: rotateZ(var(--tilt)) rotateY(0deg); }
+    to   { transform: rotateZ(var(--tilt)) rotateY(360deg); }
+}
+
+@keyframes flatSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+@keyframes orbPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.8; }
+    50%      { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
+}
+
+.ai-loader .orb-glow { transform: none; }
+
+.ai-loader .orb-glow {
+    animation: glowPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% { transform: scale(0.9); opacity: 0.7; }
+    50%      { transform: scale(1.1); opacity: 1; }
+}
+
+/* ---------- FLOWING WAVES ---------- */
+.ai-loader .wave {
+    position: absolute;
+    top: 46%;
+    width: 36%;
+    height: 110px;
+    transform: translateY(-50%);
+}
+
+.ai-loader .wave-left  { left: 0; }
+.ai-loader .wave-right { right: 0; }
+
+.ai-loader .wave span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 2px;
+    animation: waveMove 3.2s ease-in-out infinite;
+}
+
+.ai-loader .wave-left span {
+    background: linear-gradient(90deg, transparent, #7C4DFF 40%, #4DA3FF 85%, transparent);
+}
+
+.ai-loader .wave-right span {
+    background: linear-gradient(270deg, transparent, #7C4DFF 40%, #4DA3FF 85%, transparent);
+}
+
+.ai-loader .wave span:nth-child(1) { top: 10%; animation-delay: 0s; }
+.ai-loader .wave span:nth-child(2) { top: 26%; animation-delay: 0.3s; }
+.ai-loader .wave span:nth-child(3) { top: 42%; animation-delay: 0.6s; }
+.ai-loader .wave span:nth-child(4) { top: 58%; animation-delay: 0.9s; }
+.ai-loader .wave span:nth-child(5) { top: 74%; animation-delay: 1.2s; }
+.ai-loader .wave span:nth-child(6) { top: 90%; animation-delay: 1.5s; }
+
+@keyframes waveMove {
+    0%, 100% { transform: translateY(0) scaleY(1); opacity: 0.5; }
+    25%      { transform: translateY(-14px) rotate(-1.5deg); opacity: 1; }
+    75%      { transform: translateY(14px) rotate(1.5deg); opacity: 1; }
+}
+
+/* ---------- TEXT ---------- */
+.ai-loader .ai-text {
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    right: 0;
+    text-align: center;
+}
+
+.ai-loader .ai-title {
+    color: #7CF3FF;
+    font-size: 20px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px rgba(0,255,230,0.7);
 }
 
-.ai-loading-subtitle {
-    color: #F5E6C8 !important;
-    font-size: 15px;
+.ai-loader .ai-sub {
+    color: #B9C8FF;
+    font-size: 13px;
+    margin-top: 4px;
 }
 
-.ai-dots span {
+.ai-loader .ai-dots span {
     display: inline-block;
-    color: #D4AF37;
-    font-size: 30px;
+    color: #7CF3FF;
+    font-size: 16px;
     animation: dotBounce 1.2s infinite;
 }
 
-.ai-dots span:nth-child(2) {
-    animation-delay: 0.2s;
-}
-
-.ai-dots span:nth-child(3) {
-    animation-delay: 0.4s;
-}
+.ai-loader .ai-dots span:nth-child(2) { animation-delay: 0.2s; }
+.ai-loader .ai-dots span:nth-child(3) { animation-delay: 0.4s; }
 
 @keyframes dotBounce {
-    0%, 60%, 100% {
-        transform: translateY(0);
-        opacity: 0.4;
-    }
-    30% {
-        transform: translateY(-10px);
-        opacity: 1;
-    }
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30%           { transform: translateY(-8px); opacity: 1; }
 }
 
 /* ===================================

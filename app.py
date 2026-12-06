@@ -1,4 +1,3 @@
-
 import streamlit as st
 from groq import Groq
 
@@ -136,12 +135,12 @@ html[data-theme="dark"] .stApp li {
 }
 
 .stRadio label {
-        color: #171717;
-        -webkit-text-stroke: 0.35px #000000 !important;
-        font-weight: 800 !important;
-        text-shadow: 0.5px 0.5px 1px rgba(0,0,0,0.4);
-}      
-        
+    color: #171717 !important;
+    -webkit-text-stroke: 0.35px #000000 !important;
+    font-weight: 800 !important;
+    text-shadow: 0.5px 0.5px 1px rgba(0,0,0,0.4);
+}
+
 /* =================================
    DROPDOWN
 ================================= */
@@ -563,7 +562,14 @@ with st.sidebar.expander("📂 Project Description"):
 # GROQ API CONFIGURATION
 # ==========================================
 
-key = st.secrets["GROQ_API_KEY"]
+try:
+    key = st.secrets["GROQ_API_KEY"]
+except Exception:
+    st.error(
+        "GROQ_API_KEY not found. Please add it in "
+        ".streamlit/secrets.toml or Streamlit Cloud Secrets."
+    )
+    st.stop()
 
 client = Groq(api_key=key)
 
@@ -628,9 +634,9 @@ if st.button("Generate Interview Questions"):
     Instructions:
 
     1. Generate questions based on the selected job role.
-    2. Beginner: Basic conceptual questions.
-    3. Intermediate: Practical and technical questions.
-    4. Advanced: Complex and scenario-based questions and diagramatic real world.
+    2. Beginner: Basic conceptual questions each question maximum 5 lines.
+    3. Intermediate: Practical and technical questions each question maximum 10 lines.
+    4. Advanced: Complex, scenario-based, diagram-based and real-world questions, comparison, distinguish between and each question has maximum 20 lines.
     5. Questions should match the selected difficulty.
     6. Display the questions in a numbered list.
     7. Do not generate answers.

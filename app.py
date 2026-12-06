@@ -715,7 +715,7 @@ st.sidebar.caption("Personal Profile & Project Details")
 
 # MY PROFILE
 
-with st.sidebar.expander(profile.png," My Profile", expanded=True):
+with st.sidebar.expander(" My Profile", expanded=True):
 
     st.write("### Varshan Kumar V G")
 

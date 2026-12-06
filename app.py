@@ -309,39 +309,50 @@ hr {
 
 
 /* =====================================
-   PREMIUM SQUARE GRID BACKGROUND
+   PREMIUM CHESS SQUARE BACKGROUND
 ===================================== */
 
-
-/* ===== CHESS BOARD BACKGROUND ===== */
-
 /* DARK MODE */
-html[data-theme="dark"] .stApp {
-    background-color: #171411 !important;
 
-    background-image: repeating-conic-gradient(
-        #302923 0% 25%,
-        #211C18 0% 50%
+html[data-theme="dark"] .stApp {
+
+    background-color: #211C18 !important;
+
+    background-image: conic-gradient(
+        #302923 25%,
+        #211C18 0 50%,
+        #302923 0 75%,
+        #211C18 0
     ) !important;
 
-    background-size: 120px 120px !important;
+    background-size: 90px 90px !important;
+    background-attachment: fixed !important;
 }
+
 
 /* LIGHT MODE */
-html[data-theme="light"] .stApp {
-    background-color: #F5EEE6 !important;
 
-    background-image: repeating-conic-gradient(
-        #E8DCCE 0% 25%,
-        #F7F0E8 0% 50%
+html[data-theme="light"] .stApp {
+
+    background-color: #F7F0E8 !important;
+
+    background-image: conic-gradient(
+        #E8DCCE 25%,
+        #F7F0E8 0 50%,
+        #E8DCCE 0 75%,
+        #F7F0E8 0
     ) !important;
 
-    background-size: 120px 120px !important;
+    background-size: 90px 90px !important;
+    background-attachment: fixed !important;
 }
 
-/* Keep main content transparent */
+
+/* KEEP CONTENT TRANSPARENT */
+
 [data-testid="stMain"],
-[data-testid="stMainBlockContainer"] {
+[data-testid="stMainBlockContainer"],
+[data-testid="stAppViewContainer"] {
     background: transparent !important;
 }
 

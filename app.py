@@ -715,7 +715,7 @@ st.sidebar.caption("Personal Profile & Project Details")
 
 # MY PROFILE
 
-with st.sidebar.expander("👤 My Profile", expanded=True):
+with st.sidebar.expander(profile.png," My Profile", expanded=True):
 
     st.write("### Varshan Kumar V G")
 
@@ -737,7 +737,7 @@ with st.sidebar.expander("👤 My Profile", expanded=True):
 
 # PROJECT DESCRIPTION
 
-with st.sidebar.expander( profile.png,"Project Description"):
+with st.sidebar.expander("Project Description"):
     st.write("### Varzhh AI Interview Assistant")
 
     st.write(

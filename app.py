@@ -31,6 +31,7 @@ st.markdown("""
     --dark-card: #291D20;
     --border: #D6A84B;
     --black: #000000;
+    --bold_charcoal: #171717;
 }
 
 /* =================================
@@ -38,13 +39,13 @@ st.markdown("""
 ================================= */
 
 html[data-theme="light"] .stApp {
-    background-color: #F5EADF !important;
-    background-image:
-        repeating-conic-gradient(
-            rgba(85, 55, 43, 0.055) 0% 25%,
-            transparent 0% 50%
-        ) !important;
-    background-size: 180px 180px !important;
+    background-color: #211719 !important;
+   background-image:
+    repeating-conic-gradient(
+        #E8DCCE 0% 25%,
+        #F5EADF 0% 50%
+    ) !important;
+background-size: 90px 90px !important;
 }
 
 /* =================================
@@ -52,7 +53,7 @@ html[data-theme="light"] .stApp {
 ================================= */
 
 html[data-theme="dark"] .stApp {
-    background-color: #211719 !important;
+    background-color: #F5EADF !important;
     background-image:
         repeating-conic-gradient(
             rgba(214, 168, 75, 0.055) 0% 25%,

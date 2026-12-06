@@ -292,68 +292,36 @@ hr {
 ===================================== */
 
 
-/* =====================================
-   PREMIUM SQUARE GRID BACKGROUND
-===================================== */
-
-/* COMMON GRID */
-.stApp,
-[data-testid="stAppViewContainer"] {
-    background-size:
-        48px 48px,
-        48px 48px,
-        100% 100% !important;
-
-    background-repeat: repeat, repeat, no-repeat !important;
-    background-attachment: fixed !important;
-}
+/* ===== CHESS BOARD BACKGROUND ===== */
 
 /* DARK MODE */
-html[data-theme="dark"] .stApp,
-html[data-theme="dark"] [data-testid="stAppViewContainer"] {
+html[data-theme="dark"] .stApp {
+    background-color: #171411 !important;
 
-    background-color: #171714 !important;
+    background-image: repeating-conic-gradient(
+        #302923 0% 25%,
+        #211C18 0% 50%
+    ) !important;
 
-    background-image:
-        linear-gradient(
-            rgba(210,190,140,0.15) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(210,190,140,0.15) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            to bottom,
-            #292821,
-            #171714 70%,
-            #080808
-        ) !important;
+    background-size: 120px 120px !important;
 }
 
 /* LIGHT MODE */
-html[data-theme="light"] .stApp,
-html[data-theme="light"] [data-testid="stAppViewContainer"] {
+html[data-theme="light"] .stApp {
+    background-color: #F5EEE6 !important;
 
-    background-color: #F5EADF !important;
+    background-image: repeating-conic-gradient(
+        #E8DCCE 0% 25%,
+        #F7F0E8 0% 50%
+    ) !important;
 
-    background-image:
-        linear-gradient(
-            rgba(100,70,45,0.13) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(100,70,45,0.13) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            to bottom,
-            #F5EADF,
-            #F0E5D9 70%,
-            #E5D6C7
-        ) !important;
+    background-size: 120px 120px !important;
+}
+
+/* Keep main content transparent */
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"] {
+    background: transparent !important;
 }
 
 </style>

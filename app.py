@@ -1,5 +1,8 @@
 import streamlit as st
 from groq import Groq
+import base64
+import os
+
 
 # ==========================================
 # PAGE CONFIGURATION
@@ -10,6 +13,27 @@ st.set_page_config(
     page_icon="🤖",
     layout="wide"
 )
+
+# ==========================================
+# HANGING SWING CHARACTER
+# ==========================================
+
+def get_base64_image(path):
+    with open(path, "rb") as f:
+        return base64.b64encode(f.read()).decode()
+
+if os.path.exists("spiderman.png"):
+
+    img64 = get_base64_image("spiderman.png")
+
+    st.markdown(f"""
+<div class="hanger">
+<div class="swinger" tabindex="0">
+<div class="hang-thread"></div>
+<img class="hang-img" src="data:image/png;base64,{img64}">
+</div>
+</div>
+""", unsafe_allow_html=True)
 
 # ==========================================
 # PREMIUM UI - BURGUNDY GOLD THEME
@@ -593,6 +617,74 @@ hr {
 .stButton > button:hover {
     transform: translateY(-3px) scale(1.02) !important;
     box-shadow: 0 0 20px rgba(212,175,55,0.45) !important;
+}
+
+/* ===================================
+   HANGING SWING CHARACTER
+=================================== */
+
+.hanger {
+    position: fixed;
+    top: 0;
+    right: 90px;
+    width: 0;
+    height: 0;
+    z-index: 999999;
+}
+
+.swinger {
+    position: absolute;
+    top: 0;
+    left: -60px;
+    width: 120px;
+    transform-origin: top center;   /* thread-oda top-la irundhu swing aagum */
+    cursor: pointer;
+    animation: idleSway 4s ease-in-out infinite;
+}
+
+/* TOUCH / HOVER -> big swing */
+.swinger:hover,
+.swinger:active,
+.swinger:focus {
+    animation: bigSwing 2.6s ease-out 1;
+}
+
+.hang-thread {
+    width: 2px;
+    height: 90px;
+    margin: 0 auto;
+    background: linear-gradient(#FFFFFF, #CFCFCF);
+    box-shadow: 0 0 4px rgba(255,255,255,0.6);
+}
+
+.hang-img {
+    width: 110px;
+    display: block;
+    margin: -6px auto 0;
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.5));
+}
+
+@keyframes idleSway {
+    0%, 100% { transform: rotate(-3deg); }
+    50%      { transform: rotate(3deg); }
+}
+
+@keyframes bigSwing {
+    0%   { transform: rotate(0deg); }
+    15%  { transform: rotate(-35deg); }
+    30%  { transform: rotate(28deg); }
+    45%  { transform: rotate(-20deg); }
+    60%  { transform: rotate(14deg); }
+    75%  { transform: rotate(-8deg); }
+    90%  { transform: rotate(4deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@media (max-width: 768px) {
+    .hanger { right: 50px; }
+    .hang-img { width: 80px; }
+    .swinger { width: 90px; left: -45px; }
+    .hang-thread { height: 60px; }
 }
 
 </style>

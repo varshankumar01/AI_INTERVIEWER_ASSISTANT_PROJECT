@@ -300,6 +300,10 @@ st.caption("Created by Varshan Kumar")
 # SIDEBAR - PORTFOLIO
 # ==========================================
 
+# SIDEBAR AI LOGO
+
+st.sidebar.image("ai_logo.png", width=110)
+
 st.sidebar.title("MY PORTFOLIO")
 
 st.sidebar.caption("Personal Profile & Project Details")

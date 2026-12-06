@@ -9,6 +9,104 @@ st.set_page_config(
     layout="wide"
 )
 
+
+# --------------------------------
+# PREMIUM UI - CUSTOM CSS
+# --------------------------------
+
+st.markdown("""
+<style>
+
+/* Main Background */
+.stApp {
+    background-color: #F5EEE6;
+    background-image:
+        repeating-conic-gradient(
+            rgba(85, 55, 43, 0.055) 0% 25%,
+            transparent 0% 50%
+        );
+    background-size: 180px 180px;
+    color: #49372A;
+}
+
+/* Main Content */
+.block-container {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+    max-width: 1400px;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background-color: #321D1B;
+    border-right: 1px solid #BFA68B;
+}
+
+[data-testid="stSidebar"] * {
+    color: #F5EEE6;
+}
+
+/* Main Headings */
+h1, h2, h3 {
+    color: #3B2924 !important;
+    font-family: Georgia, serif;
+    font-weight: 700;
+}
+
+/* Paragraph Text */
+p, label {
+    color: #49372A;
+}
+
+/* Buttons */
+.stButton > button {
+    background: #C9A46A;
+    color: #321D1B;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 26px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+/* Button Hover */
+.stButton > button:hover {
+    background: #B76E45;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(75, 42, 30, 0.20);
+}
+
+/* Dropdown */
+[data-baseweb="select"] > div {
+    background-color: #FFF9F2;
+    border: 1px solid #C9B49D;
+    border-radius: 10px;
+}
+
+/* Radio Buttons */
+[data-testid="stRadio"] {
+    background-color: #F8F1E8;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+/* Expandable Sidebar Sections */
+[data-testid="stSidebar"] [data-testid="stExpander"] {
+    background-color: #452C29;
+    border: 1px solid #8C705C;
+    border-radius: 12px;
+}
+
+/* Success Message */
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
 # Main Heading
 st.title("VARZHH AI INTERVIEW ASSISTANT")
 st.caption("Created by Varshan Kumar")

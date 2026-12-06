@@ -324,6 +324,125 @@ html[data-theme="light"] .stApp {
     background: transparent !important;
 }
 
+
+/* ===================================
+   AI THINKING ANIMATION
+=================================== */
+
+.ai-loading-card {
+    background: linear-gradient(135deg, #321D1B, #171411);
+    border: 1px solid #C9A46A;
+    border-radius: 22px;
+    padding: 35px 20px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 0 0 25px rgba(212,175,55,0.18);
+}
+
+.ai-orb {
+    width: 90px;
+    height: 90px;
+    margin: 15px auto 25px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #FFF2B0 0%,
+        #D4AF37 35%,
+        #80521D 70%,
+        #321D1B 100%
+    );
+    box-shadow:
+        0 0 15px #D4AF37,
+        0 0 35px rgba(212,175,55,0.7),
+        0 0 65px rgba(212,175,55,0.3);
+    animation: aiPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes aiPulse {
+    0%, 100% {
+        transform: scale(0.85);
+        box-shadow: 0 0 15px #D4AF37;
+    }
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 45px #D4AF37;
+    }
+}
+
+.ai-loading-title {
+    color: #D4AF37 !important;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.ai-loading-subtitle {
+    color: #F5E6C8 !important;
+    font-size: 15px;
+}
+
+.ai-dots span {
+    display: inline-block;
+    color: #D4AF37;
+    font-size: 30px;
+    animation: dotBounce 1.2s infinite;
+}
+
+.ai-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.ai-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes dotBounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+    30% {
+        transform: translateY(-10px);
+        opacity: 1;
+    }
+}
+
+/* ===================================
+   MODEL SELECTION CARDS
+=================================== */
+
+[data-testid="stRadio"] label {
+    background: #F5EADF !important;
+    border: 1px solid #C9A46A !important;
+    border-radius: 12px !important;
+    padding: 12px !important;
+    transition: all 0.3s ease !important;
+}
+
+[data-testid="stRadio"] label:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px rgba(212,175,55,0.4);
+    border-color: #D4AF37 !important;
+}
+
+[data-testid="stRadio"] label:has(input:checked) {
+    border: 2px solid #D4AF37 !important;
+    box-shadow: 0 0 18px rgba(212,175,55,0.55);
+}
+
+/* ===================================
+   BUTTON HOVER ANIMATION
+=================================== */
+
+.stButton > button {
+    transition: all 0.3s ease !important;
+}
+
+.stButton > button:hover {
+    transform: translateY(-3px) scale(1.02) !important;
+    box-shadow: 0 0 20px rgba(212,175,55,0.45) !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 

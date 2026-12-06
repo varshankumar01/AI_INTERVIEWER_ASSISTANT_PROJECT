@@ -307,36 +307,51 @@ hr {
 }
 
 /* =====================================
-   CHESS BOARD SQUARE BACKGROUND
+   CHESS BOARD BACKGROUND
+   Big squares + faded bottom
    (Auto light / dark mode)
 ===================================== */
 
-/* LIGHT MODE (default) */
-.stApp {
-    background-color: #F5EADF !important;
-    background-image: conic-gradient(
-        #E8DCCE 25%,
-        transparent 0 50%,
-        #E8DCCE 0 75%,
-        transparent 0
-    ) !important;
-    background-size: 90px 90px !important;   /* each square = 45px */
-    background-attachment: fixed !important;
+/* Colour variables - LIGHT MODE (default) */
+:root {
+    --bg-base: #F5EADF;
+    --bg-square: #E8DCCE;
+    --square-tile: 240px;     /* 240px tile = 120px per square */
 }
 
-/* DARK MODE */
+/* Colour variables - DARK MODE */
 @media (prefers-color-scheme: dark) {
-    .stApp {
-        background-color: #211C18 !important;
-        background-image: conic-gradient(
-            #302923 25%,
-            transparent 0 50%,
-            #302923 0 75%,
-            transparent 0
-        ) !important;
-        background-size: 90px 90px !important;
-        background-attachment: fixed !important;
+    :root {
+        --bg-base: #211C18;
+        --bg-square: #302923;
     }
+}
+
+/* Base colour */
+.stApp {
+    background-color: var(--bg-base) !important;
+    isolation: isolate;
+}
+
+/* Chess squares layer (sits behind all content) */
+.stApp::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: conic-gradient(
+        var(--bg-square) 25%,
+        transparent 0 50%,
+        var(--bg-square) 0 75%,
+        transparent 0
+    );
+    background-size: var(--square-tile) var(--square-tile);
+
+    /* Fade out towards the bottom */
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
 }
 
 /* Inner containers transparent so the squares show through */

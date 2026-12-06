@@ -309,50 +309,72 @@ hr {
 
 
 /* =====================================
-   PREMIUM CHESS SQUARE BACKGROUND
+   REAL CHESS BOARD SQUARE BACKGROUND
 ===================================== */
 
 /* DARK MODE */
 
-html[data-theme="dark"] .stApp {
-
+html[data-theme="dark"] [data-testid="stAppViewContainer"] {
     background-color: #211C18 !important;
 
-    background-image: conic-gradient(
-        #302923 25%,
-        #211C18 0 50%,
-        #302923 0 75%,
-        #211C18 0
-    ) !important;
+    background-image:
+        linear-gradient(
+            45deg,
+            #302923 25%,
+            transparent 25%,
+            transparent 75%,
+            #302923 75%,
+            #302923
+        ),
+        linear-gradient(
+            45deg,
+            #302923 25%,
+            transparent 25%,
+            transparent 75%,
+            #302923 75%,
+            #302923
+        ) !important;
 
     background-size: 90px 90px !important;
+    background-position: 0 0, 45px 45px !important;
     background-attachment: fixed !important;
 }
 
 
 /* LIGHT MODE */
 
-html[data-theme="light"] .stApp {
+html[data-theme="light"] [data-testid="stAppViewContainer"] {
+    background-color: #F5EADF !important;
 
-    background-color: #F7F0E8 !important;
-
-    background-image: conic-gradient(
-        #E8DCCE 25%,
-        #F7F0E8 0 50%,
-        #E8DCCE 0 75%,
-        #F7F0E8 0
-    ) !important;
+    background-image:
+        linear-gradient(
+            45deg,
+            #E8DCCE 25%,
+            transparent 25%,
+            transparent 75%,
+            #E8DCCE 75%,
+            #E8DCCE
+        ),
+        linear-gradient(
+            45deg,
+            #E8DCCE 25%,
+            transparent 25%,
+            transparent 75%,
+            #E8DCCE 75%,
+            #E8DCCE
+        ) !important;
 
     background-size: 90px 90px !important;
+    background-position: 0 0, 45px 45px !important;
     background-attachment: fixed !important;
 }
 
 
-/* KEEP CONTENT TRANSPARENT */
+/* MAIN CONTENT TRANSPARENT */
 
 [data-testid="stMain"],
 [data-testid="stMainBlockContainer"],
-[data-testid="stAppViewContainer"] {
+.stApp {
     background: transparent !important;
 }
 

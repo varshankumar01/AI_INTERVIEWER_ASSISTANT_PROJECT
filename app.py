@@ -306,77 +306,46 @@ hr {
     }
 }
 
-
 /* =====================================
-   REAL CHESS BOARD SQUARE BACKGROUND
+   CHESS BOARD SQUARE BACKGROUND
+   (Auto light / dark mode)
 ===================================== */
 
-/* DARK MODE */
-
-html[data-theme="dark"] [data-testid="stAppViewContainer"] {
-    background-color: #211C18 !important;
-
-    background-image:
-        linear-gradient(
-            45deg,
-            #302923 25%,
-            transparent 25%,
-            transparent 75%,
-            #302923 75%,
-            #302923
-        ),
-        linear-gradient(
-            45deg,
-            #302923 25%,
-            transparent 25%,
-            transparent 75%,
-            #302923 75%,
-            #302923
-        ) !important;
-
-    background-size: 90px 90px !important;
-    background-position: 0 0, 45px 45px !important;
-    background-attachment: fixed !important;
-}
-
-
-/* LIGHT MODE */
-
-html[data-theme="light"] [data-testid="stAppViewContainer"] {
+/* LIGHT MODE (default) */
+.stApp {
     background-color: #F5EADF !important;
-
-    background-image:
-        linear-gradient(
-            45deg,
-            #E8DCCE 25%,
-            transparent 25%,
-            transparent 75%,
-            #E8DCCE 75%,
-            #E8DCCE
-        ),
-        linear-gradient(
-            45deg,
-            #E8DCCE 25%,
-            transparent 25%,
-            transparent 75%,
-            #E8DCCE 75%,
-            #E8DCCE
-        ) !important;
-
-    background-size: 90px 90px !important;
-    background-position: 0 0, 45px 45px !important;
+    background-image: conic-gradient(
+        #E8DCCE 25%,
+        transparent 0 50%,
+        #E8DCCE 0 75%,
+        transparent 0
+    ) !important;
+    background-size: 90px 90px !important;   /* each square = 45px */
     background-attachment: fixed !important;
 }
 
+/* DARK MODE */
+@media (prefers-color-scheme: dark) {
+    .stApp {
+        background-color: #211C18 !important;
+        background-image: conic-gradient(
+            #302923 25%,
+            transparent 0 50%,
+            #302923 0 75%,
+            transparent 0
+        ) !important;
+        background-size: 90px 90px !important;
+        background-attachment: fixed !important;
+    }
+}
 
-/* MAIN CONTENT TRANSPARENT */
-
+/* Inner containers transparent so the squares show through */
+[data-testid="stAppViewContainer"],
 [data-testid="stMain"],
 [data-testid="stMainBlockContainer"],
-.stApp {
+[data-testid="stHeader"] {
     background: transparent !important;
 }
-
 
 /* ===================================
    AI THINKING ANIMATION

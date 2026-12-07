@@ -308,61 +308,6 @@ hr {
     }
 }
 
-/* =====================================
-   CHESS BOARD BACKGROUND
-   Big squares + faded bottom
-   (Auto light / dark mode)
-===================================== */
-
-/* Colour variables - LIGHT MODE (default) */
-:root {
-    --bg-base: #F5EADF;
-    --bg-square: #E8DCCE;
-    --square-tile: 240px;     /* 240px tile = 120px per square */
-}
-
-/* Colour variables - DARK MODE */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bg-base: #211C18;
-        --bg-square: #302923;
-    }
-}
-
-/* Base colour */
-.stApp {
-    background-color: var(--bg-base) !important;
-    isolation: isolate;
-}
-
-/* Chess squares layer (sits behind all content) */
-.stApp::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-
-    background-image: conic-gradient(
-        var(--bg-square) 25%,
-        transparent 0 50%,
-        var(--bg-square) 0 75%,
-        transparent 0
-    );
-    background-size: var(--square-tile) var(--square-tile);
-
-    /* Fade out towards the bottom */
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
-}
-
-/* Inner containers transparent so the squares show through */
-[data-testid="stAppViewContainer"],
-[data-testid="stMain"],
-[data-testid="stMainBlockContainer"],
-[data-testid="stHeader"] {
-    background: transparent !important;
-}
 /* ===================================
    AI THINKING LOADER (Neural Orb)
 =================================== */

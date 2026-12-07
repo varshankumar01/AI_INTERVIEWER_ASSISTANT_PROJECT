@@ -1,7 +1,5 @@
 import streamlit as st
 from groq import Groq
-import base64
-import os
 
 
 # ==========================================
@@ -14,26 +12,6 @@ st.set_page_config(
     layout="wide"
 )
 
-# ==========================================
-# HANGING SWING CHARACTER
-# ==========================================
-
-def get_base64_image(path):
-    with open(path, "rb") as f:
-        return base64.b64encode(f.read()).decode()
-
-if os.path.exists("spiderman.png"):
-
-    img64 = get_base64_image("spiderman.png")
-
-    st.markdown(f"""
-<div class="hanger">
-<div class="swinger" tabindex="0">
-<div class="hang-thread"></div>
-<img class="hang-img" src="data:image/png;base64,{img64}">
-</div>
-</div>
-""", unsafe_allow_html=True)
 
 # ==========================================
 # PREMIUM UI - BURGUNDY GOLD THEME

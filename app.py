@@ -543,6 +543,35 @@ hr {
 }
 
 /* ===================================
+      BACKGROUND COLOURS
+======================================
+
+/* CREAM + BLACK BACKGROUND */
+
+html[data-theme="light"] .stApp {
+    background-color: #F5EBDD !important;
+    background-image:
+        repeating-conic-gradient(
+            rgba(0, 0, 0, 0.045) 0% 25%,
+            transparent 0% 50%
+        ) !important;
+    background-size: 80px 80px !important;
+}
+
+/* DARK MODE */
+
+html[data-theme="dark"] .stApp {
+    background-color: #171717 !important;
+    background-image:
+        repeating-conic-gradient(
+            rgba(214, 168, 75, 0.045) 0% 25%,
+            transparent 0% 50%
+        ) !important;
+    background-size: 80px 80px !important;
+}
+
+
+/* ===================================
    HANGING SWING CHARACTER
 =================================== */
 

@@ -1,0 +1,31 @@
+
+name: Upload AI Interview Assistant to Hugging Face
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout GitHub Repository
+        uses: actions/checkout@v4
+
+      - name: Install Hugging Face Hub
+        run: pip install -U huggingface_hub
+
+      - name: Upload Project
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          hf upload varshannn3755/multi_classification . . \
+            --repo-type model \
+            --exclude ".git/**" \
+            --exclude ".github/**" \
+            --exclude ".env" \
+            --exclude ".venv/**" \
+            --exclude "__pycache__/**"

@@ -14,10 +14,13 @@ jobs:
       - name: Checkout GitHub
         uses: actions/checkout@v4
 
-      - name: Upload to Hugging Face
+      - name: Install Hugging Face Hub
+        run: pip install -U huggingface_hub
+
+      - name: Upload files
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          pip install -U huggingface_hub
           hf upload varshannn3755/AI_INTERVIEWER_ASSISTANT_PROJECT . . \
-            --repo-type model
+            --repo-type model \
+            --token "$HF_TOKEN"
